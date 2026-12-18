@@ -1,50 +1,47 @@
-# InvoiceFlow
+# InvoiceFlow: AI Invoice Processing
 
-AI invoice processing for small businesses and bookkeepers.
-Upload a supplier invoice, fields are read, totals / duplicates / dates /
-missing numbers are checked, problem invoices are flagged for a person to
-fix, and approved invoices export as CSV for Xero / QuickBooks.
+Less typing. More paid on time.
 
-Less typing. More paid-on-time.
+InvoiceFlow turns supplier invoices into approved records for small businesses and bookkeepers. Upload an invoice, the fields are read, the totals, duplicates and dates are checked, problem invoices go to a person to fix, and approved invoices export as CSV for Xero or QuickBooks.
 
-## What's inside
-- Landing page with pricing and FAQ
-- No-login live demo: dashboard, invoices, upload, review queue,
-  suppliers, CSV exports (Generic / Xero / QuickBooks), settings
-- Validation: duplicate, totals mismatch, missing number, low confidence,
-  future date, due-before-invoice, line-item mismatch
-- Seeded fictional demo data, resettable in-app
+**Live demo:** https://mo-invoiceflow.netlify.app
 
-## Honest demo limits
-Extraction in this build is simulated and labelled. Uploaded files are
-completed manually in the review queue. Demo data is fictional and held
-in the browser tab. For real AI extraction and user accounts, add a
-server backend (Next.js API route / Netlify Function) calling an AI
-vision model with the API key in environment variables, plus Supabase
-Auth/Postgres/Storage. Never put an API key in client code.
+![InvoiceFlow landing page](docs/screenshot.png)
+
+## Features
+
+- **No-login live demo:** dashboard, invoices, upload, review queue, suppliers, exports and settings
+- **Validation checks:** duplicates, totals mismatch, missing invoice number, low confidence, future date, due date before invoice date, and line-item mismatch
+- **Review queue** so no flagged invoice is approved automatically
+- **CSV export** in Generic, Xero and QuickBooks layouts
+- **Seeded demo data** that can be reset in the app
+- **Landing page** with pricing and FAQ
+
+## Tech stack
+
+| Part | Used |
+| --- | --- |
+| Front end | HTML, CSS, vanilla JavaScript (single page) |
+| Data | Held in the browser tab |
+| Hosting | Netlify (`netlify.toml` sets the publish folder and SPA redirect) |
 
 ## Run locally
+
+No build step.
+
 ```bash
-npx serve .
-# or
+git clone https://github.com/mo-a19/invoiceflow.git
+cd invoiceflow
 python3 -m http.server 8000
 ```
-Then open http://localhost:8000
 
-## Push to GitHub
-```bash
-git init
-git add .
-git commit -m "InvoiceFlow MVP"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/invoiceflow.git
-git push -u origin main
-```
+Open http://localhost:8000.
 
-## Deploy on Netlify
-Option A (GitHub): Netlify → Add new site → Import from GitHub →
-select this repo → Publish directory: `.` → Deploy.
-Option B (drag and drop): Netlify → Sites → drag this folder onto the
-deploy area.
-`netlify.toml` in this repo already sets the publish directory and
-SPA redirect.
+## Demo limits
+
+- Field extraction is simulated and labelled. Uploaded files are completed by hand in the review queue.
+- All suppliers and invoices are fictional.
+
+## Production path
+
+Add a server back end (a Next.js API route or Netlify Function) that calls an AI vision model, with the API key in environment variables, plus Supabase Auth, Postgres and Storage for accounts and files. API keys never go in client code.
